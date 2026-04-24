@@ -94,11 +94,11 @@ export function findComponents(
   childToParent: Map<string, string>
 ): Set<string>[] {
   const undirected = new Map<string, string[]>();
-  for (const node of allNodes) {
+  for (const node of Array.from(allNodes)) {
     undirected.set(node, []);
   }
 
-  for (const [parent, children] of parentToChildren.entries()) {
+  for (const [parent, children] of Array.from(parentToChildren.entries())) {
     for (const child of children) {
       undirected.get(parent)!.push(child);
       undirected.get(child)!.push(parent);
@@ -108,7 +108,7 @@ export function findComponents(
   const visited = new Set<string>();
   const components: Set<string>[] = [];
 
-  for (const node of allNodes) {
+  for (const node of Array.from(allNodes)) {
     if (!visited.has(node)) {
       const component = new Set<string>();
       const queue = [node];
@@ -189,7 +189,7 @@ export function processComponent(
   childToParent: Map<string, string>
 ): Hierarchy {
   const potentialRoots: string[] = [];
-  for (const node of component) {
+  for (const node of Array.from(component)) {
     if (!childToParent.has(node)) {
       potentialRoots.push(node);
     }
