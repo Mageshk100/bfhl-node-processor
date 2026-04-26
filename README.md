@@ -44,8 +44,8 @@ Accepts an array of edge strings and processes the graph.
 ```json
 {
   "user_id": "magesh_16052005",
-  "email_id": "mk9315@srmist.edu.in",
-  "college_roll_number": "RA2311003020361",
+  "email_id": "mk@srmist.edu.in",
+  "college_roll_number": "RA2311003020",
   "hierarchies": [
     {
       "root": "A",
